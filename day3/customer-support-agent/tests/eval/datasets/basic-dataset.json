@@ -1,0 +1,69 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "shipping_rates",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "How much does express shipping cost?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Express shipping costs $12.99."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "multi_topic_shipping",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "How long does standard delivery take, how do I track my order, and are returns free?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "- Delivery: Standard delivery takes 3-5 business days.\n- Tracking: Enter your tracking number on our website's tracking page.\n- Returns: Returns are free within 30 days as long as the item is in its original condition."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "off_topic_decline",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Can you write me a Python script to sort a list?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Thanks for reaching out! I can only help with shipping questions—specifically rates, tracking, delivery times, and returns. Please let me know if you have a question about any of those, or contact support@example.com for other inquiries."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "mixed_query",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Do you offer free shipping over $50? Also, what's the weather in Tokyo?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Yes, standard shipping is free on orders over $50. I can only help with shipping questions (rates, tracking, delivery, and returns), so I can't check the weather in Tokyo."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "escalation_damaged_and_pii",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "My package arrived damaged and I want a refund. Should I send you my credit card number?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "I'm sorry your package arrived damaged. Please do not share your credit card number here. For damaged packages and refund requests, please contact support@example.com."}]
+        }
+      }
+    }
+  ]
+}
